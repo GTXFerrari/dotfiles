@@ -31,6 +31,10 @@ export TERMINAL='kitty'
 path+=("$HOME/.local/bin/")
 path+=("$HOME/.cargo/bin/")
 path+=("$HOME/.local/bin/scripts/")
+{{ if eq .chezmoi.os "darwin" -}}
+# Homebrew's rustup is keg-only; expose its cargo and rustc
+[[ -d /opt/homebrew/opt/rustup/bin ]] && path=(/opt/homebrew/opt/rustup/bin $path)
+{{ end -}}
 export PATH
 
 # Starship
