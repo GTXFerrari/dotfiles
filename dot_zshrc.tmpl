@@ -152,6 +152,10 @@ alias \
   sunon='hyprctl output create headless HEADLESS-2' \
   sunoff='hyprctl output remove HEADLESS-2' \
 
+# Monitor input (Alienware AW3926QW over DDC/CI)
+alias \
+  Mac='ddcutil --model AW3926QW setvcp 60 0x1b' \
+
 alias noctalia-start='hyprctl dispatch '\''hl.dsp.exec_cmd("noctalia --daemon")'\'''
 
 # SSH Hypr Session
