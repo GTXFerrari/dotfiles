@@ -165,6 +165,12 @@ alias grab-session='
 '
 
 {{ end -}}
+{{ if eq .chezmoi.os "darwin" -}}
+# Monitor input (Alienware AW3926QW over DDC/CI)
+alias \
+  Linux='m1ddc set input 15' \
+
+{{ end -}}
 # Govc
 govc-vcenter() { set -a; source ~/.config/govc/vcenter.env; set +a; }
 govc-esxi() { set -a; source ~/.config/govc/esxi.env; set +a; }
