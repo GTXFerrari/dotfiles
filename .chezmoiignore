@@ -13,6 +13,7 @@ os
 .config/pipewire
 .config/systemd
 .config/uwsm
+.config/user-dirs.dirs
 .config/xdg-desktop-portal
 .config/mpv/script-opts
 .config/mpv/scripts

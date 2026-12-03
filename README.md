@@ -14,8 +14,8 @@ One repository for Linux, macOS, and native Windows. OS selection uses
 | Linux desktop and services | Managed | Unmanaged | Unmanaged |
 
 `.chezmoiignore` excludes Hyprland, systemd, UWSM, desktop portals, PipeWire,
-GameMode, MPD, pacman, Chromium/Electron flags, and the Linux mpv screenshot
-helpers on other operating systems. Repository documentation and the raw `os/`
+GameMode, MPD, pacman, Chromium/Electron flags, XDG user directories, and the
+Linux mpv screenshot helpers on other operating systems. Repository documentation and the raw `os/`
 variants are also excluded from deployment.
 
 The Unix shell templates adapt GNU/BSD command flags and use `$HOME` instead of
