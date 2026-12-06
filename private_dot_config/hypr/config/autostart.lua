@@ -15,7 +15,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("uwsm app -- firefox", {
 		workspace = "2 silent",
 	})
-	hl.exec_cmd("uwsm app -- chatgpt --ozone-platform=wayland", {
+	hl.exec_cmd("uwsm app -- " .. os.getenv("HOME") .. "/.local/bin/Applications/T3-Code-x86_64.AppImage", {
 		workspace = "5 silent",
 	})
 	hl.exec_cmd("uwsm app -- Telegram -startintray")
