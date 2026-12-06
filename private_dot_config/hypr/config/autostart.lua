@@ -25,9 +25,11 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("uwsm app -- discord --start-minimized", {
 		workspace = "8 silent",
 	})
-	-- Set 200% font DPI before Steam without blocking Hyprland on XWayland.
-	hl.exec_cmd("printf 'Xft.dpi: 192\\n' | xrdb -merge -; uwsm app -- steam", {
-		workspace = "9 silent",
+	local steam_workspace = hl.get_workspace("special:game")
+	local steam_monitor = (steam_workspace and steam_workspace.monitor) or hl.get_active_monitor()
+	local steam_scale = steam_monitor and steam_monitor.name == "HDMI-A-1" and "2.0" or "1.0"
+	hl.exec_cmd("uwsm app -- steam -forcedesktopscaling " .. steam_scale, {
+		workspace = "special:game silent",
 	})
 	hl.exec_cmd("uwsm app -- easyeffects")
 	hl.exec_cmd("uwsm app -- /opt/piavpn/bin/pia-client --quiet")

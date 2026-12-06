@@ -84,11 +84,48 @@ hl.window_rule({
 
 hl.window_rule({
 	name = "Steam (Pin to game workspace)",
-	workspace = "9 silent",
+	workspace = "special:game silent",
 	match = {
 		class = "^(steam)$",
 	},
 })
+
+hl.on("window.close", function(window)
+	local workspace = window.workspace
+	if
+		not window.active
+		or not workspace
+		or workspace.addressable_name ~= "special:game"
+		or window.class == "steam"
+	then
+		return
+	end
+	if (window.fullscreen or 0) < 2 and window.content_type ~= "game" and not window.class:match("^steam_app_%d+$") then
+		return
+	end
+
+	-- Let Hyprland finish unmapping the game before restoring Big Picture.
+	hl.timer(function()
+		local current = hl.get_active_special_workspace()
+		if not current or current.addressable_name ~= "special:game" then
+			return
+		end
+		local big_picture =
+			hl.get_windows({ workspace = current, class = "steam", title = "Steam Big Picture Mode" })[1]
+		if
+			not big_picture
+			or big_picture.hidden
+			or (current.fullscreen_window and current.fullscreen_window ~= big_picture)
+		then
+			return
+		end
+
+		hl.dispatch(hl.dsp.focus({ window = big_picture }))
+		hl.dispatch(
+			hl.dsp.window.fullscreen({ window = big_picture, mode = "fullscreen", action = "set", layout_aware = false })
+		)
+	end, { timeout = 1, type = "oneshot" })
+end)
 
 hl.window_rule({
 	name = "Prism Launcher console (float)",
@@ -267,7 +304,7 @@ hl.window_rule({
 	name = "float-steam-spawned-windows",
 	match = {
 		initial_class = "^steam$",
-		initial_title = "negative:^Steam$",
+		initial_title = "negative:^(Steam)?$",
 	},
 	float = true,
 	center = true,
@@ -394,6 +431,8 @@ hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, border_size = 
 hl.window_rule({ match = { float = false, workspace = "w[tv1]" }, rounding = 0 })
 hl.window_rule({ match = { float = false, workspace = "f[1]" }, border_size = 0 })
 hl.window_rule({ match = { float = false, workspace = "f[1]" }, rounding = 0 })
+
+hl.workspace_rule({ workspace = "special:game", layout = "scrolling" })
 
 -- Scrolling test workspace: Niri's 10px gaps, including for a single column.
 -- Keep these after smart gaps so a lone half-width window keeps its decoration.
