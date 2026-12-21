@@ -21,6 +21,19 @@ autostart = [
   "$HOME/.config/easyeffects/start-without-output-preset",
   "/opt/piavpn/bin/pia-client --quiet",
 ]
+{{ else if eq .chezmoi.hostname "mbp-arch" -}}
+autostart = [
+  "noctalia",
+  "$HOME/.config/umbriel/scripts/wvkbd.sh start",
+  "$HOME/.config/umbriel/scripts/obs-notify.sh",
+  "chromium",
+  "t3code",
+  "Telegram -startintray",
+  "obsidian",
+  "steam",
+  "$HOME/.config/easyeffects/start-without-output-preset",
+  "/opt/piavpn/bin/pia-client --quiet",
+]
 {{ else -}}
 autostart = ["noctalia"]
 {{ end -}}

@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+settings_file="${XDG_CONFIG_HOME:-$HOME/.config}/easyeffects/db/easyeffectsrc"
+
+if [ -f "$settings_file" ] && ! pgrep -u "$(id -u)" -x easyeffects >/dev/null; then
+    # EasyEffects restores its previous output chain from KConfig.
+    kwriteconfig6 --file "$settings_file" --group StreamOutputs --key plugins --delete ''
+    kwriteconfig6 --file "$settings_file" --group StreamOutputs --key visiblePlugin --delete ''
+    kwriteconfig6 --file "$settings_file" --group Presets --key lastLoadedOutputPreset --delete ''
+    kwriteconfig6 --file "$settings_file" --group Presets --key lastLoadedOutputCommunityPackage --delete ''
+fi
+
+exec /usr/bin/easyeffects "$@"

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Faugus
+Exec=/usr/bin/faugus-launcher  --hide
+Icon=faugus-launcher
+Categories=Game;
+StartupWMClass=faugus-launcher
