@@ -36,3 +36,9 @@ hide_timeout_ms = 3000
 # [input.touchpad.gestures.four_finger]
 # up = "overview"
 # down = "overview_spread"
+{{ if and (eq .chezmoi.os "linux") (eq .chezmoi.hostname "mbp-arch") }}
+# MacBook Fn/Globe also acts as Escape. Keep other keyboards unchanged.
+[[input.device]]
+name = "Apple MTP keyboard"
+options = "mbp:fn_esc"
+{{ end -}}

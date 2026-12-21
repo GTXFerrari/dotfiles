@@ -1,0 +1,5 @@
+partial modifier_keys
+xkb_symbols "fn_esc" {
+    // Linux KEY_FN (464) plus the XKB offset of 8.
+    replace key <I472> { [ Escape ] };
+};

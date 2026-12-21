@@ -2,10 +2,11 @@
 README.md
 os
 
-# Only the ARM MacBook imports these desktop login helpers from this repo.
+# Only the ARM MacBook imports these desktop settings from this repo.
 {{ if or (ne .chezmoi.os "linux") (ne .chezmoi.hostname "mbp-arch") }}
 .config/autostart
 .config/easyeffects
+.config/xkb
 {{ end }}
 
 # Linux desktop, services, package manager, and media helpers.

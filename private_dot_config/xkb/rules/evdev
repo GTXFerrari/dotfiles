@@ -1,0 +1,4 @@
+! include %S/evdev
+
+! option       = symbols
+  mbp:fn_esc   = +mbp(fn_esc)
