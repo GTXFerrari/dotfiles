@@ -19,6 +19,11 @@ hdr = "auto"
 sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
 color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
 sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+{{ else if eq .chezmoi.hostname "mbp-arch" -}}
+# Aurora exposes this mode when the panel's notch policy is hidden.
+[output.eDP-1]
+mode = "3024x1890@120"
+scale = 2
 {{ else -}}
 # Let Umbriel detect connected displays and their preferred modes.
 {{ end -}}

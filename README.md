@@ -25,6 +25,17 @@ list and Sunshine logout check. Other Linux hosts start Noctalia alone.
 laptop's own audio, build, user directory and service settings. Both hosts
 share the keybindings, layout, scripts, Noctalia colors and shader collection.
 
+On the 14-inch `mbp-arch`, Umbriel uses 3024×1890 at 120 Hz with 2× scaling.
+Aurora must reserve the 74 camera rows before Umbriel starts. Set this rule
+in `/etc/tmpfiles.d/umbriel-macbook-notch.conf` on that machine only.
+
+```text
+w /sys/class/drm/card*-eDP-1/notch - - - - hidden
+```
+
+Run `sudo systemd-tmpfiles --create /etc/tmpfiles.d/umbriel-macbook-notch.conf`
+to apply the rule immediately. The file is outside chezmoi's home directory.
+
 The Unix shell templates adapt GNU/BSD command flags and use `$HOME` instead of
 a fixed Linux home path. Linux-only aliases are omitted on macOS. Optional Zsh
 plugins, Starship, and zoxide are loaded only when available.
