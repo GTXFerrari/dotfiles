@@ -1,0 +1,24 @@
+{{ if eq .chezmoi.hostname "zeus" -}}
+# Outputs are machine-specific. Run `umbriel outputs` to find names and modes.
+# https://docs.noctalia.dev/umbriel/outputs/
+
+# Sunshine enables this output temporarily for Moonlight streams.
+[output.HDMI-A-1]
+enabled = false
+mode = "2732x2048@60"
+scale = 2
+hdr = "off"
+
+# Workspace count and placement are in workspaces.toml.
+[output.DP-1]
+mode = "5120x2160@165"
+position = [0, 0]
+scale = 1.5
+vrr = "disabled" # Fullscreen games opt in via rules.toml.
+hdr = "auto"
+sdr_transfer = "gamma22" # Or "srgb" for piecewise SDR decoding in HDR.
+color_profile = "edid" # Or an ICC path. sdr_gamut = "srgb" enables SDR LUT mapping and optional vcgt calibration.
+sdr_gamut = "srgb" # Map untagged SDR into the panel gamut; "native" stages no mapping.
+{{ else -}}
+# Let Umbriel detect connected displays and their preferred modes.
+{{ end -}}

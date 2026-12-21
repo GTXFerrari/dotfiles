@@ -1,0 +1,336 @@
+# ==============================================================================
+# Apps
+# ==============================================================================
+
+# Kitty
+[[window_rule]]
+match.app_id = "^kitty$"
+blur = true
+blur_optimized = false
+# opacity = 0.95
+
+[[window_rule]]
+match.app_id = "^lf-kitty$"
+default_floating = true
+default_floating_size = { width = 0.5, height = 0.75 }
+default_position = { anchor = "center", x = 0, y = 0 }
+blur_optimized = false
+# opacity = 0.95
+
+[[window_rule]]
+match.app_id = "^kitty-scratch$"
+blur_optimized = false
+
+# Bitwarden browser extension login popups
+[[window_rule]]
+match.app_id = "^firefox$"
+match.title = "[(]Bitwarden Password Manager[)] - Bitwarden"
+default_floating = true
+default_floating_size_px = { width = 420, height = 520 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# Chromium profiles use the extension ID followed by the profile name.
+[[window_rule]]
+match.app_id = "^chrome-nngceckbapebfimnlniiiahkandclblb-.+$"
+default_floating = true
+default_floating_size_px = { width = 420, height = 520 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+[[window_rule]]
+match.app_id = "^imv$"
+default_fullscreen = true
+vrr = "disabled"
+
+# ==============================================================================
+# Layouts
+# ==============================================================================
+# Smart gaps
+[[window_rule]]
+# match.layout = ["master", "dwindle"]
+match.is_alone = true
+default_maximize_to_edges = true
+
+# ==============================================================================
+# Floating windows and utilities
+# ==============================================================================
+
+# Firefox Library
+ [[window_rule]]
+ match.app_id = "^firefox$"
+ match.title = "^Library$"
+ default_floating = true
+ default_floating_size = { width = 0.75, height = 0.75 }
+ default_position = { anchor = "center", x = 0, y = 0 }
+
+## Mission Center
+[[window_rule]]
+match.app_id = "^io[.]missioncenter[.]MissionCenter$"
+match.title = "^Mission Center$"
+default_floating = true
+default_floating_size = { width = 0.80, height = 0.80 }
+
+# Zathura
+[[window_rule]]
+match.app_id = "^org[.]pwmt[.]zathura$"
+default_floating = true
+default_floating_size = { width = 0.30, height = 0.90 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# qt5ct
+[[window_rule]]
+match.app_id = "^qt5ct$"
+default_floating = true
+default_floating_size = { width = 0.35, height = 0.50 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# qt6ct — use the same width as qt5ct
+[[window_rule]]
+match.app_id = "^qt6ct$"
+default_floating = true
+default_floating_size = { width = 0.35, height = 0.50 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# nwg-look
+[[window_rule]]
+match.app_id = "^nwg-look$"
+default_floating = true
+default_floating_size = { width = 0.40, height = 0.50 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# GTK desktop portal
+[[window_rule]]
+match.app_id = "^xdg-desktop-portal-gtk$"
+default_floating = true
+
+# GOverlay notification popup
+[[window_rule]]
+match.app_id = "^goverlay$"
+match.title = "^goverlay$"
+default_floating = true
+
+# GOverlay preview
+[[window_rule]]
+match.app_id = "^pascube$"
+default_floating = true
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# OpenRGB
+[[window_rule]]
+match.app_id = "^org[.]openrgb[.]OpenRGB$"
+match.title = "^OpenRGB$"
+default_floating = true
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# OpenRGB profile name
+[[window_rule]]
+match.app_id = "^org[.]openrgb[.]OpenRGB$"
+match.title = "^Profile Name$"
+default_floating = true
+
+# KCalc
+[[window_rule]]
+match.app_id = "^org[.]kde[.]kcalc$"
+match.title = "^KCalc$"
+default_floating = true
+
+# Easy Effects
+[[window_rule]]
+match.app_id = "^com[.]github[.]wwmm[.]easyeffects$"
+match.title = "^Easy Effects$"
+default_floating = true
+
+# RazerGenie
+[[window_rule]]
+match.app_id = "^xyz[.]z3ntu[.]razergenie$"
+match.title = "^RazerGenie$"
+default_floating = true
+
+# ==============================================================================
+# Fullscreen and gaming
+# ==============================================================================
+
+{{ if eq .chezmoi.hostname "zeus" -}}
+# Enable VRR on DP-1 only while a fullscreen game has focus.
+[[window_rule]]
+match.output = "^DP-1$"
+match.content_type = "game"
+vrr = "fullscreen"
+
+# Steam games, Gamescope, emulators and recomps that omit the Wayland game hint.
+[[window_rule]]
+match.output = "^DP-1$"
+match.app_id = [
+  "^(steam_app_[0-9]+|gamescope)$",
+  "^(org[.]duckstation[.]DuckStation|duckstation-qt|DuckStation)$",
+  "^(pcsx2-qt|pcsx2|PCSX2|net[.]pcsx2[.]PCSX2)$",
+  "^(rpcs3|RPCS3|net[.]rpcs3[.]RPCS3)$",
+  "^(shadps4|shadPS4|kyty_emulator)$",
+
+  # RecompLauncher games use their own window IDs.
+  "^[Bb]loodborne([.]exe)?$",
+  "^(org[.]gt3revisited[.]gt3r|gt3r|GT3R)$",
+  "^(hotelluigi|hotel-luigi-game|hotel-luigi-runtime)$",
+  "^(dev[.]magicbean[.]Longshot|Longshot|longshot|longshot-game)$",
+  "^(Metroid Dread|MetroidDread|metroid-dread)$",
+  "^(mkw|mkw-recomp|mkwgame)$",
+  "^nsmbu$",
+  "^(pkp|PokopiaRecompPC|Recompia|recompia)$",
+  "^savagewind$", # BOTW
+  "^(SuperOdysseyRecomp|superodysseyrecomp)$",
+]
+vrr = "fullscreen"
+
+# Limit the generic AppRun ID to PCSX2 and RPCS3 AppImages.
+[[window_rule]]
+match.output = "^DP-1$"
+match.app_id = "^AppRun$"
+match.title = "(PCSX2|RPCS3)"
+vrr = "fullscreen"
+
+# MacBook Moonlight stream
+[[window_rule]]
+match.app_id = "^com[.]moonlight_stream[.]Moonlight$"
+match.title = "^Jacobs-MacBook-Pro[.]local - Moonlight$"
+default_fullscreen = true
+
+{{ end -}}
+# Prism Launcher console
+[[window_rule]]
+match.app_id = "^org[.]prismlauncher[.]PrismLauncher$"
+match.title = "^Console window for .*"
+default_floating = true
+
+# FIFA 22
+[[window_rule]]
+match.app_id = "^steam_app_1506830$"
+match.title = "^FIFA 22$"
+default_floating = true
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# Steam notification corners
+[[window_rule]]
+match.app_id = "^steam$"
+match.title = "^notificationtoasts_.*_desktop$"
+corner_radius = 0
+
+# ==============================================================================
+# Application dialogs
+# ==============================================================================
+
+## Virtual Machine Manager dialogs
+[[window_rule]]
+match.app_id = "^virt-manager$"
+match.is_dialog = true
+default_floating = true
+default_position = { anchor = "center", x = 0, y = 0 }
+default_floating_size = { width = 0.80, height = 0.80 }
+
+## Steam dialogs
+[[window_rule]]
+match.app_id = "^steam$"
+match.is_dialog = true
+default_floating = true
+default_position = { anchor = "center", x = 0, y = 0 }
+
+## DuckStation dialogs
+[[window_rule]]
+match.app_id = "^org[.]duckstation[.]DuckStation$"
+match.is_dialog = true
+default_floating = true
+default_position = { anchor = "center", x = 0, y = 0 }
+
+## PCSX2 dialogs
+[[window_rule]]
+match.app_id = "^pcsx2-qt$"
+match.is_dialog = true
+default_floating = true
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# ==============================================================================
+# Optional window rules
+# ==============================================================================
+# https://docs.noctalia.dev/umbriel/window-rules/
+
+# Keep the selected border effect on an audio player even without focus.
+# [[window_rule]]
+# match.app_id = "^io[.]github[.]nokse22[.]high-tide$"
+# border_effect_unfocused = true
+
+# [effects.preset.glass]
+# kind = "backdrop"
+# shader = "glass.glsl"
+# [[window_rule]]
+# backdrop_effect = "glass" # "off" restores the configured native blur.
+
+# Ignore client blur requests for one application and its popups.
+# [[window_rule]]
+# match.app_id = "^org[.]gnome[.]Nautilus$"
+# blur_client_requests = false
+
+# Keep game menus inside their window; a focus or workspace keybind releases the pointer.
+# [[window_rule]]
+# match.app_id = "^steam_app_.*$"
+# confine_pointer = true
+
+# Scroll more slowly on the touchpad in one application.
+# [[window_rule]]
+# match.app_id = "^chromium$"
+# touchpad_scroll_factor = 0.5
+
+# Keep compositor shortcuts available while a virtual machine window is focused.
+# [[window_rule]]
+# match.app_id = "^virt-manager$"
+# allow_shortcuts_inhibit = false
+
+# Keep an application drawing while it is hidden on another workspace, for programs whose other work stalls without it.
+# [[window_rule]]
+# match.app_id = "^com[.]obsproject[.]Studio$"
+# background_render = true
+
+# Keep matching windows visible locally but absent from screenshots and recordings.
+# https://docs.noctalia.dev/umbriel/window-rules-behavior/#hide-a-window-from-screenshots
+# [[window_rule]]
+# match.app_id = "^private-app$"
+# block_capture = true
+
+# Keep one application's modal dialogs as ordinary windows.
+# [[window_rule]]
+# match.app_id = "^gimp"
+# match.is_dialog = true
+# attach_to_parent = false
+
+# Size a window differently on each monitor. match.output accepts a connector
+# name ("HDMI-A-1") or a monitor descriptor as `umbriel outputs` prints it.
+# [[window_rule]]
+# match.app_id = "^obsidian$"
+# match.output = "AU Optronics"
+# default_scrolling_extent = 1
+
+# Keep Firefox's fullscreen video inside its tile or floating window.
+# [[window_rule]]
+# match.app_id = "^firefox$"
+# windowed_fullscreen = true
+
+# Give scratchpad windows their own border colors.
+# [[window_rule]]
+# match.is_scratchpad = true
+# border_color_focused = "#E5C07BFF"
+# border_color_unfocused = "#5C4A2AFF"
+
+# Hide enabled title bars only while a window is maximized to edges.
+# [[window_rule]]
+# match.is_maximized_to_edges = true
+# title_bar = "off"
+
+# Frame the window being screencast; viewers never see the frame.
+# [[window_rule]]
+# match.is_cast_target = true
+# border_color_focused = "#40C057FF"
+# border_color_unfocused = "#40C057FF"
+
+# Leave an application that draws its own corners and shadow undecorated.
+# [[window_rule]]
+# match.app_id = "^org[.]gnome[.]TextEditor$"
+# border_width = 0
+# corner_radius = 0
+# shadow = false

@@ -12,11 +12,24 @@ os
 .config/pacman
 .config/pipewire
 .config/systemd
+.config/umbriel
 .config/uwsm
 .config/user-dirs.dirs
 .config/xdg-desktop-portal
 .config/mpv/script-opts
 .config/mpv/scripts
+{{ else if eq .chezmoi.hostname "mbp-arch" }}
+# Keep the laptop's audio, build defaults and home directories. Skip the
+# workstation's Hyprland, NVIDIA, network music and user service setup.
+.config/gamemode.ini
+.config/hypr
+.config/mpd
+.config/pacman
+.config/pipewire
+.config/systemd
+.config/uwsm
+.config/user-dirs.dirs
+.config/xdg-desktop-portal
 {{ end }}
 
 # Unix applications use ~/.config; native Windows apps use AppData.

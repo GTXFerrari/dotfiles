@@ -1,0 +1,38 @@
+# https://docs.noctalia.dev/umbriel/input/
+#
+# [input]
+# x11_input_allow = false # true lets any X11 app control the desktop without a prompt
+# tiled_edge_resize = false # true resizes tiled windows by dragging their edges
+
+[input.keyboard]
+layout = "us"
+repeat_delay = 300
+repeat_rate = 50
+numlock_toggle = true
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.0
+
+[input.focus]
+# Choose "off", "sloppy" or "always". The last also refocuses after layout changes.
+follows_mouse = "off"
+hover_raises = false
+# hover_raise_delay_ms = 500 # Focus immediately, raise after staying over a window for 500 ms.
+refocus_raises = true
+
+[input.cursor]
+hide_timeout_ms = 3000
+
+# Confine touch input to one display.
+#
+# [input.touch]
+# enabled = true
+# map_to_output = "eDP-1"
+
+# Touchpad swipes per finger count and direction: "workspaces", "overview",
+# "overview_spread", or "none". https://docs.noctalia.dev/umbriel/input/#touchpad-gestures
+#
+# [input.touchpad.gestures.four_finger]
+# up = "overview"
+# down = "overview_spread"

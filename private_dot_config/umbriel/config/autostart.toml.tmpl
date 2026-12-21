@@ -1,0 +1,26 @@
+[general]
+{{ if eq .chezmoi.hostname "zeus" -}}
+autostart = [
+  # Desktop and hidden on-screen keyboard
+  "noctalia",
+  "$HOME/.config/umbriel/scripts/wvkbd.sh start",
+
+  # Notify on confirmed OBS recording starts and stops
+  "$HOME/.config/umbriel/scripts/obs-notify.sh",
+
+  # Applications
+  "chromium",
+  "$HOME/.local/bin/Applications/T3-Code-x86_64.AppImage",
+  "Telegram -startintray",
+  "obsidian",
+  'cd "$HOME/Pictures" && exec "$HOME/.local/bin/VRipper/bin/VRipper"',
+  "$HOME/.config/umbriel/scripts/discord-start.sh",
+  "steam",
+
+  # Clear the previous EasyEffects output preset and start PIA quietly
+  "$HOME/.config/easyeffects/start-without-output-preset",
+  "/opt/piavpn/bin/pia-client --quiet",
+]
+{{ else -}}
+autostart = ["noctalia"]
+{{ end -}}

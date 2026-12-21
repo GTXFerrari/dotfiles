@@ -1,0 +1,30 @@
+[include]
+files = [
+  "config/general.toml",
+  "config/env.toml",
+  "config/autostart.toml",
+  "config/monitors.toml",
+  "config/input.toml",
+  "config/layout.toml",
+  "config/decoration.toml",
+  "config/animations.toml",
+  "config/effects.toml",
+  "config/overview.toml",
+  "config/keybinds.toml",
+  "config/rules.toml",
+  "config/workspaces.toml",
+  "config/shell-rules.toml"
+]
+
+# Noctalia manages this optional include when its Umbriel template is toggled.
+[include.optional]
+files = [
+  "noctalia-shaders.toml",
+  "noctalia.toml",
+]
+
+# The main file wins over all includes, including Noctalia's button palette.
+[colors.title_bar]
+close = "#FF5F57FF"
+minimize = "#FEBC2EFF"
+maximize = "#28C840FF"

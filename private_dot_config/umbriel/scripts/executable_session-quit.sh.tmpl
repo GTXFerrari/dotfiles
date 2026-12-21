@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+{{ if eq .chezmoi.hostname "zeus" -}}
+set -euo pipefail
+
+unknown() {
+    notify-send -a Umbriel -u normal -t 5000 "Logout paused" \
+        "Could not check Sunshine's stream status. Try again."
+    exit 1
+}
+
+# Sunshine itself runs continuously. Its display helper also waits for reconnects.
+state=$(systemctl --user show sunshine-umbriel-display.service -p ActiveState --value) || unknown
+case "$state" in
+    activating|deactivating|reloading) streaming=true ;;
+    active)
+        # The helper disables DP-1 during capture and restores it on disconnect.
+        streaming=$(umbriel config get output.DP-1 --json |
+            jq -r '.override and .value.enabled == false') || unknown
+        [[ $streaming == true || $streaming == false ]] || unknown
+        ;;
+    inactive|failed) streaming=false ;;
+    *) unknown ;;
+esac
+
+# Also cover a connected client if the display helper exits unexpectedly.
+# This is the same video port checked by sunshine-umbriel.
+video=$(ss -Hlunp 'sport = :47998') || unknown
+if [[ $streaming == true || $video == *'"sunshine",'* ]]; then
+    notify-send -a Umbriel -u normal -t 5000 "Sunshine stream active" \
+        "Logout blocked. Disconnect or quit the streaming app in Moonlight first."
+    exit 0
+fi
+
+{{ end -}}
+# Keep Umbriel's normal confirmation dialog.
+exec umbriel msg session-quit

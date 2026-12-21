@@ -1,0 +1,66 @@
+[appearance]
+corner_radius = 15
+border_width = 2
+
+[appearance.blur]
+# Applications using ext_background_effect_v1 ask for blur on their own surface.
+# Set to false to ignore their requests by default; window rules can override it.
+# client_requests = true
+enabled = true
+radius = 8
+passes = 3
+contrast = 1.0
+
+[appearance.shadow]
+enabled = true
+softness = 10
+offset_x = 2
+offset_y = 2
+
+# Optional title bar with modifier-free dragging and floating frame resizing.
+# Use "negotiated" to hide bars on Wayland windows that do not negotiate decorations.
+# Use "forced" to always show bars, or "off" to hide them. Window rules can override this.
+[appearance.title_bar]
+# Button colors override Noctalia in the main config.toml.
+# height = 28
+# font = "sans 10"
+mode = "off"
+title_align = "center"
+button_position = "left"
+# Ordered from the title toward the left edge.
+buttons = ["maximize", "minimize", "close"]
+button_size = 12
+button_corner_radius = 6
+button_gap = 8
+button_padding = 12
+button_glyph = "hover"
+# button_glyph_size = -1 # Symbol side in logical pixels, 1 to 128; -1 spans half the button.
+# button_glyph_stroke = -1 # Symbol stroke in logical pixels, 0.5 to 16; -1 is one twelfth of the button.
+# button_background = true # Show colored backgrounds behind the symbols.
+
+# Show Umbriel title bars only on stacking workspaces.
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "forced"
+
+# [appearance.tab_bar]
+# style = "titles"         # "indicator" draws thin slots without titles
+# height = 24
+# gap = -1                 # space between bar and window; -1 follows layout.gap
+# font = "sans 10"
+# visible = true           # false hides every bar; tabs keep working
+# hide_when_single = false
+# max_tabs = 6            # show at most 6 slots; more tabs scroll
+# overflow = "scroll"      # or "shrink" to fit every tab
+
+# Optional glyph overrides belong with the button colors in the main config.toml.
+# close_glyph = "#141419FF"
+# close_glyph_hover = "#141419FF"
+# maximize_glyph = "#141419FF"
+# maximize_glyph_hover = "#141419FF"
+# minimize_glyph = "#141419FF"
+# minimize_glyph_hover = "#141419FF"
+
+# Choose the background color shown if the lock screen takes too long to appear.
+# [colors]
+# backdrop = "#000000FF"

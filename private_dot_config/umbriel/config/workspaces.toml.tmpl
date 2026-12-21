@@ -1,0 +1,190 @@
+{{ $zeus := eq .chezmoi.hostname "zeus" -}}
+{{ $games := ternary "" "10" $zeus -}}
+{{ if $zeus -}}
+# Keep one set of numbered workspaces when Sunshine switches displays.
+# Workspaces follow the active screen and return to DP-1 when it comes back.
+[output.DP-1]
+workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ""]
+
+[output.HDMI-A-1]
+workspaces = "global"
+
+# Workspace 10 uses the Steam glyph (U+F1B6) and stacking for minimization.
+{{ else if eq .chezmoi.hostname "mbp-arch" -}}
+[output.eDP-1]
+workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+
+{{ end -}}
+[[workspace]]
+name = "{{ $games }}"
+layout.mode = "stacking"
+
+# ==============================================================================
+# Workspace shortcuts
+# ==============================================================================
+[keybinds]
+
+# Switch by workspace name on either display
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+0" = "workspace-switch {{ $games }}"
+
+# Move the focused window without switching workspaces.
+"Mod+Shift+1" = "window-move-to-workspace-silent 1"
+"Mod+Shift+2" = "window-move-to-workspace-silent 2"
+"Mod+Shift+3" = "window-move-to-workspace-silent 3"
+"Mod+Shift+4" = "window-move-to-workspace-silent 4"
+"Mod+Shift+5" = "window-move-to-workspace-silent 5"
+"Mod+Shift+6" = "window-move-to-workspace-silent 6"
+"Mod+Shift+7" = "window-move-to-workspace-silent 7"
+"Mod+Shift+8" = "window-move-to-workspace-silent 8"
+"Mod+Shift+9" = "window-move-to-workspace-silent 9"
+"Mod+Shift+0" = "window-move-to-workspace-silent {{ $games }}"
+
+# Move the whole workspace, retaining its name, layout, and windows.
+# "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
+# "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
+# "Mod+Ctrl+W" = "workspace-move-to-output current WEB"
+# Return a moved workspace (or all moved workspaces) to its home output.
+# "Mod+Ctrl+H" = "workspace-return-home"
+# "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
+# Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
+# "Mod+Ctrl+3" = "workspace-swap 3"
+
+# Scratchpad shortcuts
+"Mod+S" = { action = "scratchpad-toggle kitty_scratch", repeat = false }
+
+# General scratchpad shortcuts
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad general", repeat = false }
+"Mod+Space" = "scratchpad-toggle general"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad general", repeat = false }
+"Mod+Alt+Tab" = "scratchpad-focus-next general"
+
+# ==============================================================================
+# Scratchpads
+# ==============================================================================
+
+[[scratchpad]]
+name = "general"
+
+# Kitty opens on the first toggle.
+[[scratchpad]]
+name = "kitty_scratch"
+spawn_when_empty = "kitty --class kitty-scratch"
+hide_when_empty = true
+
+[[window_rule]]
+match.app_id = "^kitty-scratch$"
+default_scratchpad = "kitty_scratch"
+default_floating = true
+default_floating_size = { width = 0.75, height = 0.75 }
+default_position = { anchor = "center", x = 0, y = 0 }
+
+# ==============================================================================
+# App placement
+# ==============================================================================
+# Games, launchers and emulators on either display
+[[window_rule]]
+match.app_id = [
+  "^(steam|steam_app_[0-9]+|Steam ROM Manager|steam-rom-manager|gamescope)$",
+  "^([Rr]ecomp[Ll]auncher|org[.]prismlauncher[.]PrismLauncher|PrismLauncher|io[.]github[.]Faugus[.]faugus-launcher)$",
+  "^(org[.]duckstation[.]DuckStation|duckstation-qt|DuckStation)$",
+  "^(pcsx2-qt|pcsx2|PCSX2|net[.]pcsx2[.]PCSX2|rpcs3|RPCS3|net[.]rpcs3[.]RPCS3)$",
+  "^(net[.]shadps4[.]qtlauncher|net[.]shadps4[.]shadps4-qtlauncher|shadPS4QtLauncher|shadps4|kyty_launcher)$",
+]
+default_workspace = "{{ $games }}"
+
+# The PCSX2 and RPCS3 AppImages can both report the generic AppRun ID.
+[[window_rule]]
+match.app_id = "^AppRun$"
+match.title = "(PCSX2|RPCS3)"
+default_workspace = "{{ $games }}"
+
+# Other games that identify their content to Wayland at launch.
+[[window_rule]]
+match.content_type = "game"
+default_workspace = "{{ $games }}"
+
+[[window_rule]]
+match.app_id = "^discord$"
+default_workspace = "{{ $games }}"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "^com[.]obsproject[.]Studio$"
+default_workspace = "{{ $games }}"
+default_focused = false
+
+[[window_rule]]
+match.app_id = "^(me[.]vripper[.]gui[.]VripperGuiApplication|VRipper|vripper)$"
+default_workspace = "9"
+
+# Optional. A prompt on a different workspace can be easy to miss.
+# [[window_rule]]
+# match.app_id = "^gcr-prompter$"
+# match.title = "^Unlock Login Keyring$"
+# default_workspace = "5"
+# default_focused = false
+
+# ==============================================================================
+# Login placement
+# ==============================================================================
+# Umbriel matches these rules during the first 60 seconds of the session.
+# Discord and Steam use the workspace 10 rules above.
+
+[[window_rule]]
+match.at_startup = true
+match.app_id = "^(me[.]vripper[.]gui[.]VripperGuiApplication|VRipper|vripper)$"
+default_focused = false
+
+[[window_rule]]
+match.at_startup = true
+match.app_id = "^chromium$"
+default_workspace = "2"
+default_focused = false
+
+[[window_rule]]
+match.at_startup = true
+match.app_id = "^com[.]t3tools[.]T3Code$"
+default_workspace = "5"
+default_focused = false
+
+[[window_rule]]
+match.at_startup = true
+match.app_id = "^(md[.]obsidian[.]Obsidian|obsidian|Obsidian)$"
+default_workspace = "7"
+default_focused = false
+
+[[window_rule]]
+match.at_startup = true
+match.app_id = "^steam$"
+default_focused = false
+
+# ==============================================================================
+# Optional scratchpad example
+# ==============================================================================
+# Named scratchpads can launch an application when toggled while empty.
+# [[scratchpad]]
+# name = "music"
+# spawn_when_empty = "spotify"
+# Hide the scratchpad when its last window closes, so the next toggle relaunches.
+# hide_when_empty = true
+# Preserve each window's current size proportions when moving between monitors.
+# proportional_size = true
+# A shown scratchpad hides when you click or focus a window behind it. Turn this off to keep it up instead.
+# modal = false
+# A shown scratchpad hides when you switch workspace. Turn this on to keep it up across workspaces.
+# sticky = true
+# Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
+# layout.mode = "dwindle"
+
+# [[window_rule]]
+# match.app_id = "^spotify$"
+# default_scratchpad = "music"

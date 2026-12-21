@@ -13,10 +13,17 @@ One repository for Linux, macOS, and native Windows. OS selection uses
 | PowerShell profile | Unmanaged | Unmanaged | `Documents/PowerShell/Microsoft.PowerShell_profile.ps1` |
 | Linux desktop and services | Managed | Unmanaged | Unmanaged |
 
-`.chezmoiignore` excludes Hyprland, systemd, UWSM, desktop portals, PipeWire,
+`.chezmoiignore` excludes Umbriel, Hyprland, systemd, UWSM, desktop portals, PipeWire,
 GameMode, MPD, pacman, Chromium/Electron flags, XDG user directories, and the
 Linux mpv screenshot helpers on other operating systems. Repository documentation and the raw `os/`
 variants are also excluded from deployment.
+
+Umbriel uses the Linux hostname for display and session settings. Only `zeus`
+gets the external monitor profiles, fullscreen VRR rules, desktop app startup
+list and Sunshine logout check. Other Linux hosts start Noctalia alone.
+`mbp-arch` assigns workspaces 1–10 to the built-in panel and keeps the
+laptop's own audio, build, user directory and service settings. Both hosts
+share the keybindings, layout, scripts, Noctalia colors and shader collection.
 
 The Unix shell templates adapt GNU/BSD command flags and use `$HOME` instead of
 a fixed Linux home path. Linux-only aliases are omitted on macOS. Optional Zsh
